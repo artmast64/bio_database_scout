@@ -29,3 +29,23 @@ class UniProtAdapter(BaseBioAdapter):
             return hits
         except Exception:
             return []
+
+@register_adapter
+class PRIDEAdapter(BaseBioAdapter):
+    name = "PRIDE"
+    category = "Proteomics"
+
+    def search(self, query: str, limit: int = 5, **kwargs) -> List[DatasetHit]:
+        url = f"https://www.ebi.ac.uk/pride/ws/archive/v2/search/projects?keyword={query}&pageSize={limit}"
+        res = requests.get(url, timeout=10).json()
+        return [
+            DatasetHit(
+                database=self.name,
+                accession_id=item["accession"],
+                title=item["title"],
+                description=item.get("projectDescription", "")[:250],
+                url=f"https://www.ebi.ac.uk/pride/archive/projects/{item['accession']}",
+                organism=item.get("organisms", ["N/A"])[0]
+            )
+            for item in res.get("_embedded", {}).get("projects", [])
+        ]
