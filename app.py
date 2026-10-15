@@ -59,13 +59,13 @@ def get_llm(provider_name: str, key: str):
         return None
     if provider_name == "OpenAI":
         from langchain_openai import ChatOpenAI
-        return ChatOpenAI(model="gpt-4o", api_key=key, temperature=0.0)
+        return ChatOpenAI(model=model, api_key=key, temperature=0.0)
     elif provider_name == "Anthropic":
         from langchain_anthropic import ChatAnthropic
-        return ChatAnthropic(model="claude-3-5-sonnet-20241022", api_key=key, temperature=0.0)
+        return ChatAnthropic(model=model, api_key=key, temperature=0.0)
     elif provider_name == "Google Gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI
-        return ChatGoogleGenerativeAI(model="gemini-1.5-pro", google_api_key=key, temperature=0.0)
+        return ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0.0)
     return None
 
 if "messages" not in st.session_state:
