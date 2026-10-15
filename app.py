@@ -7,13 +7,52 @@ st.set_page_config(page_title="Bio Database Scout", page_icon="🧬", layout="wi
 
 with st.sidebar:
     st.title("⚙️ Scout Configuration")
-    provider = st.selectbox("LLM Provider", ["OpenAI", "Anthropic", "Google Gemini"])
+
+    models_by_provider = {
+    "OpenAI": ["gpt-6.1-sol", "gpt-6.1", "gpt-5.6-luna", "gpt-5.5", "gpt-4o", "gpt-4o-mini"],
+    "Anthropic": ["claude-haiku-4.5", "claude-haiku-5.5"],
+    "Google Gemini": ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.5-pro", "gemini-3.5-pro-lite", "gemini-3.5-pro-mini", "gemini-3.5-pro-mini-lite"]
+    }
+
+    provider = st.selectbox("LLM Provider", list(models_by_provider.keys()))
+
+    if "provider_models" not in st.session_state:
+        st.session_state.provider_models = {
+            p: models[0] for p, models in models_by_provider.items()
+        }
+
+    available_models = models_by_provider[provider]
+    current_selection = st.session_state.provider_models[provider]
+    selected_index = (
+        available_models.index(current_selection)
+        if current_selection in available_models
+        else 0
+    )
+
+    def update_selected_model():
+        st.session_state.provider_models[provider] = st.session_state[f"model_select_{provider}"]
+
+    model = st.selectbox(
+        "LLM Model",
+        options=available_models,
+        index=selected_index,
+        key=f"model_select_{provider}",
+        on_change=update_selected_model,
+    )
+
     api_key = st.text_input(f"{provider} API Key", type="password")
 
     st.markdown("---")
-    st.subheader("Active Databases")
+    st.subheader("Supported Databases")
+
+    categories = {}
     for name, adapter in ADAPTER_REGISTRY.items():
-        st.markdown(f"- **{adapter.category}**: `{name}`")
+        categories.setdefault(adapter.category, []).append(name)
+
+    for category, db_names in categories.items():
+        st.markdown(f"**{category}**")
+        for name in db_names:
+            st.markdown(f"- `{name}`")
 
 def get_llm(provider_name: str, key: str):
     if not key:
@@ -33,7 +72,22 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 st.title("🧬 Bio Database Scout")
-st.caption("Cross-Database Biological Study & Dataset Identification Engine")
+st.caption("Agentic-AI Cross-Database Biological Study & Dataset Discovery System")
+
+st.markdown(
+    """
+    By providing a research question or query, this system will:
+    - Search across multiple biological databases for relevant datasets and studies
+    - Expand the query using synonyms and related terms to improve search coverage
+    - Rank and filter the results based on relevance to the query
+
+    Created by Brady Johnson-Hill at Oakland University, alongside Dr. Vijayan Sugumaran and Dr. Fabia Battistuzzi.
+
+    Please visit our [Github](https://github.com/artmast64/bio_database_scout) for this project's source code and more information.
+
+    :red[NOTE: This project is still under development. Please let us know if you encounter anything unusual.]
+    """
+)
 
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
