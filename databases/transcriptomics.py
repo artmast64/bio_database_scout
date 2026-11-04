@@ -32,7 +32,7 @@ class NCBIGEOAdapter(BaseBioAdapter):
                     accession_id=acc,
                     title=doc.get("title", "No Title"),
                     description=doc.get("summary", "No Description Available")[:300] + "...",
-                    url=f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={acc}",
+                    url=f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE{acc}",
                     organism=doc.get("taxon", "N/A")
                 ))
             return hits

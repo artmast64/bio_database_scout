@@ -1,5 +1,5 @@
 from typing import Dict
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import HumanMessage
 from langchain_core.language_models.chat_models import BaseChatModel
 from schemas import ScoutState, FilteredDatasetHit, BatchRelevanceEvaluation
 
@@ -24,7 +24,7 @@ Entries:
 {chr(10).join(hit_contexts)}"""
 
         eval_llm = llm.with_structured_output(BatchRelevanceEvaluation)
-        evals = eval_llm.invoke([SystemMessage(content=prompt)])
+        evals = eval_llm.invoke([HumanMessage(content=prompt)])
 
         filtered = []
         for idx, hit in enumerate(raw_hits):

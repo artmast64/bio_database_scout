@@ -1,5 +1,5 @@
 from typing import Dict
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import HumanMessage
 from langchain_core.language_models.chat_models import BaseChatModel
 from schemas import ScoutState, SearchPlan
 from databases import ADAPTER_REGISTRY
@@ -19,7 +19,7 @@ Tasks:
 Output the result adhering strictly to the structured schema."""
 
         structured_llm = llm.with_structured_output(SearchPlan)
-        plan = structured_llm.invoke([SystemMessage(content=prompt)])
+        plan = structured_llm.invoke([HumanMessage(content=prompt)])
         return {"plan": plan, "raw_results": []}
 
     return planner_node

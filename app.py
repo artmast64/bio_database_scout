@@ -93,7 +93,7 @@ for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
         if "table" in msg and msg["table"] is not None:
-            st.dataframe(msg["table"], use_container_width=True)
+            st.dataframe(msg["table"], width="stretch")
 
 user_query = st.chat_input("Enter a biological research topic (e.g., 'BRCA1 mutations in triple-negative breast cancer')")
 
@@ -144,7 +144,7 @@ if user_query:
             st.dataframe(
                 df_results,
                 column_config={"Link": st.column_config.LinkColumn("Direct Database URL")},
-                use_container_width=True
+                width="stretch"
             )
 
         st.session_state.messages.append({

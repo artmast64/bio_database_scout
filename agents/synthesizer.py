@@ -1,7 +1,27 @@
-from typing import Dict
-from langchain_core.messages import SystemMessage
+from typing import Any, Dict
+from langchain_core.messages import HumanMessage
 from langchain_core.language_models.chat_models import BaseChatModel
 from schemas import ScoutState
+
+def _content_to_text(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+
+    if isinstance(content, list):
+        text_parts = []
+        for block in content:
+            if isinstance(block, str):
+                text_parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                text = block.get("text")
+                if isinstance(text, str):
+                    text_parts.append(text)
+        text = "\n".join(text_parts)
+        if text.strip():
+            return text
+
+    raise ValueError("Synthesis model returned no text content.")
+
 
 def create_synthesis_node(llm: BaseChatModel):
     def synthesis_node(state: ScoutState) -> Dict:
@@ -27,7 +47,7 @@ Generate a clear biological research dossier:
 3. Primary Studies & Datasets Table: Include Accession, Database, Relevance, and Direct URLs.
 4. Suggested Next Research Angles: Recommendations for orthogonal databases or specific follow-up assays."""
 
-        response = llm.invoke([SystemMessage(content=prompt)])
-        return {"final_report": response.content}
+        response = llm.invoke([HumanMessage(content=prompt)])
+        return {"final_report": _content_to_text(response.content)}
 
     return synthesis_node
