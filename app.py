@@ -116,6 +116,9 @@ if user_query:
             graph = create_scout_graph(llm)
             
             st.write("Expanding entities and generating query plans...")
+            print("\n--------------------------")
+            print("--- BIO DATABASE SCOUT ---")
+            print("--------------------------")
             output_state = graph.invoke({"user_query": user_query})
             
             plan = output_state["plan"]
