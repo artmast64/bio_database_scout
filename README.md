@@ -40,6 +40,8 @@ Created by Brady Johnson-Hill at Oakland University. Contact: [email](mailto:bjo
 
 ### NCBI API key
 
-Set the `NCBI_API_KEY` environment variable to use an NCBI E-utilities API key for GenBank searches. GenBank searches request up to 100 results by default; callers can still provide an explicit limit.
+Set the `NCBI_API_KEY` environment variable to use an NCBI E-utilities API key for GenBank and GEO searches. Both request up to 100 results by default; callers can still provide an explicit limit.
 
 Ensembl searches also request up to 100 results by default. Pass a `species` name to search a particular species, or a `clade` value (an Ensembl division such as `EnsemblPlants`) to search species in that division. A species can be combined with a clade to restrict the search to that species within the division.
+
+ArrayExpress / BioStudies searches request up to 100 results using the public search API; no account or API key is required.

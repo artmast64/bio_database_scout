@@ -32,6 +32,7 @@ class NCBITaxonomyAdapter(BaseBioAdapter):
                     url=f"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={uid}",
                     organism=doc.get("scientificname", "N/A")
                 ))
+            print(f"NCBI Taxonomy search returned {len(hits)} hits")
             return hits
         except Exception:
             return []

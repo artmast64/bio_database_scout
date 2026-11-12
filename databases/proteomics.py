@@ -26,6 +26,7 @@ class UniProtAdapter(BaseBioAdapter):
                     url=f"https://www.uniprot.org/uniprotkb/{acc}/entry",
                     organism=org
                 ))
+            print(f"UniProt search returned {len(hits)} hits")
             return hits
         except Exception:
             return []

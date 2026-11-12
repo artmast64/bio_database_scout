@@ -24,6 +24,7 @@ class ReactomeAdapter(BaseBioAdapter):
                         url=f"https://reactome.org/content/detail/{item.get('stId')}",
                         organism=item.get("species", ["N/A"])[0]
                     ))
+            print(f"Reactome search returned {len(hits)} hits")
             return hits[:limit]
         except Exception:
             return []

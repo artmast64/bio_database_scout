@@ -45,6 +45,7 @@ class NCBIGenBankAdapter(BaseBioAdapter):
                     url=f"https://www.ncbi.nlm.nih.gov/nuccore/{acc}",
                     organism=doc.get("organism", "N/A")
                 ))
+            print(f"GenBank search returned {len(hits)} hits")
             return hits
         except Exception:
             return []
@@ -118,7 +119,9 @@ class EnsemblAdapter(BaseBioAdapter):
                         organism=entry.get("display_name", species_name.replace("_", " ")),
                     ))
                     if len(hits) >= limit:
+                        print(f"Ensembl search returned {len(hits)} hits")
                         return hits
+            print(f"Ensembl search returned {len(hits)} hits")
             return hits
         except Exception:
             return []
