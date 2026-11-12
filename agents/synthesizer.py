@@ -1,3 +1,4 @@
+import re
 from typing import Any, Dict
 from langchain_core.messages import HumanMessage
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -21,6 +22,10 @@ def _content_to_text(content: Any) -> str:
             return text
 
     raise ValueError("Synthesis model returned no text content.")
+
+
+def _normalize_line_breaks(text: str) -> str:
+    return re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
 
 
 def create_synthesis_node(llm: BaseChatModel):
@@ -48,6 +53,6 @@ Generate a clear biological research dossier:
 4. Suggested Next Research Angles: Recommendations for orthogonal databases or specific follow-up assays."""
 
         response = llm.invoke([HumanMessage(content=prompt)])
-        return {"final_report": _content_to_text(response.content)}
+        return {"final_report": _normalize_line_breaks(_content_to_text(response.content))}
 
     return synthesis_node

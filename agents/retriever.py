@@ -8,6 +8,7 @@ def retrieval_node(state: ScoutState) -> Dict:
     for instr in plan.instructions:
         adapter = ADAPTER_REGISTRY.get(instr.database_name)
         if adapter:
-            hits = adapter.search(query=instr.search_query, limit=4)
+            limit = 100 if adapter.name in {"NCBI GenBank/Nucleotide", "Ensembl"} else 4
+            hits = adapter.search(query=instr.search_query, limit=limit)
             results.extend(hits)
     return {"raw_results": results}
