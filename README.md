@@ -4,6 +4,8 @@
 
 Provide the system with a research question or topic, and the system will search multiple databases from various biology fields to identify relevant datasets.
 
+Bio Database Scout can be accessed through [Streamlit](https://biodatabasescout.streamlit.app/).
+
 Created by Brady Johnson-Hill at Oakland University. Contact: [email](mailto:bjohnsonhill@oakland.edu)
 
 > [!NOTE]
